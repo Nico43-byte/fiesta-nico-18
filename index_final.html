@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Invitación a los 18 años de Nico. 19 de diciembre de 2026, de 12:00 a 19:00, en Urbanización Los Robles, Salta.">
+  <title>Nico XVIII — Edición especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #10100f;
+      --black-soft: #171715;
+      --ivory: #f2eee5;
+      --ivory-muted: #c9c2b5;
+      --gold: #c6a66e;
+      --gold-light: #e2cfaa;
+      --champagne: #d9c9ad;
+      --line: rgba(198, 166, 110, .36);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(198,166,110,.09), transparent 34rem),
+        var(--black);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+
+    /* Portada interactiva */
+    .intro {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 30px 22px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .intro::before,
+    .intro::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(78vw, 660px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(198,166,110,.13);
+      border-radius: 50%;
+      animation: orbit 32s linear infinite;
+      pointer-events: none;
+    }
+    .intro::after {
+      width: min(60vw, 500px);
+      border-style: dashed;
+      border-color: rgba(217,201,173,.12);
+      animation-direction: reverse;
+      animation-duration: 42s;
+    }
+    .intro-card {
+      width: min(100%, 480px);
+      position: relative;
+      text-align: center;
+      padding: clamp(38px, 7vw, 66px) clamp(22px, 6vw, 42px) 42px;
+      border: 1px solid var(--line);
+      outline: 1px solid rgba(198,166,110,.12);
+      outline-offset: 8px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.008));
+      box-shadow: 0 28px 90px rgba(0,0,0,.38);
+      animation: rise .9s both;
+    }
+    .intro-card::before,
+    .intro-card::after {
+      content: "✦";
+      position: absolute;
+      top: 14px;
+      color: var(--champagne);
+      font-size: 12px;
+    }
+    .intro-card::before { left: 16px; }
+    .intro-card::after { right: 16px; }
+    .eyebrow, .dateintro, .tagline, .mast-meta, .detail-label, .footer {
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+    }
+    .eyebrow {
+      color: var(--champagne);
+      font-size: 10px;
+      letter-spacing: 2.6px;
+    }
+    .intro-name {
+      margin: 26px 0 0;
+      font: 500 clamp(54px, 13vw, 82px)/.98 var(--serif);
+      letter-spacing: .13em;
+      text-indent: .13em;
+    }
+    .intro-age {
+      margin-top: 4px;
+      color: var(--gold);
+      font: 400 clamp(64px, 15vw, 92px)/1 var(--serif);
+    }
+    .edition {
+      margin: 12px 0 27px;
+      color: var(--ivory-muted);
+      font: 400 12px var(--sans);
+      letter-spacing: 5px;
+    }
+    .dateintro {
+      padding: 16px 5px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+    .invited {
+      margin: 26px 0 8px;
+      font: 500 26px var(--serif);
+    }
+    .tagline {
+      color: var(--ivory-muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+    .open, .rsvp, .map-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: 1.15px;
+      font-size: 10px;
+      font-weight: 700;
+      transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .open {
+      min-height: 48px;
+      margin-top: 30px;
+      padding: 14px 24px;
+      background: var(--gold);
+      color: #171512;
+      cursor: pointer;
+    }
+    .open:hover, .rsvp:hover, .map-button:hover {
+      transform: translateY(-3px);
+      background: var(--gold);
+      color: #171512;
+      box-shadow: 0 9px 28px rgba(198,166,110,.16);
+    }
+
+    /* Invitación editorial */
+    .paper {
+      width: min(1000px, calc(100% - 40px));
+      margin: 34px auto;
+      padding: clamp(24px, 5vw, 54px);
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255,255,255,.014), rgba(255,255,255,.014)),
+        var(--black-soft);
+      border: 1px solid rgba(198,166,110,.3);
+      box-shadow: 0 24px 90px rgba(0,0,0,.42);
+      animation: rise .7s both;
+    }
+    .mast-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ivory-muted);
+      font-size: 9px;
+    }
+    .special {
+      margin: 24px 0 0;
+      color: var(--champagne);
+      text-align: center;
+      font: italic 16px var(--serif);
+      letter-spacing: .4px;
+    }
+    .masthead {
+      margin: 7px 0 12px;
+      color: var(--ivory);
+      text-align: center;
+      font: 500 clamp(29px, 6.2vw, 66px)/1.12 var(--serif);
+      letter-spacing: .035em;
+    }
+    .heavyline {
+      height: 4px;
+      margin: 15px 0 29px;
+      border: 0;
+      border-top: 1px solid var(--ivory);
+      border-bottom: 1px solid var(--ivory);
+    }
+    .headline {
+      margin: 0;
+      color: var(--ivory);
+      text-align: center;
+      font: 600 clamp(36px, 7vw, 76px)/1.02 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .script {
+      margin: 13px 0 23px;
+      color: var(--gold);
+      text-align: center;
+      font: italic clamp(23px, 4vw, 36px) var(--serif);
+    }
+    .lead {
+      max-width: 660px;
+      margin: 0 auto 38px;
+      color: var(--ivory-muted);
+      text-align: center;
+      font-size: clamp(14px, 1.7vw, 16px);
+      line-height: 1.9;
+      font-weight: 400;
+    }
+    .section-rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      color: var(--champagne);
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .section-rule::before, .section-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .event-card {
+      min-width: 0;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 23px 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(198,166,110,.06), rgba(255,255,255,.008));
+      text-align: center;
+    }
+    .event-icon {
+      color: var(--champagne);
+      font-size: 21px;
+      line-height: 1;
+    }
+    .detail-label {
+      color: var(--champagne);
+      font-size: 9px;
+      letter-spacing: 1.6px;
+    }
+    .event-card h3 {
+      margin: 0;
+      font: 500 23px/1.25 var(--serif);
+    }
+    .event-card p {
+      margin: 0;
+      color: var(--ivory-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .date-card .month {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+    .date-card .day {
+      color: var(--ivory);
+      font: 600 58px/.92 var(--serif);
+    }
+    .date-card .event-time {
+      color: var(--ivory);
+      font-size: 11px;
+      letter-spacing: .7px;
+    }
+    .map-card { padding: 18px 15px; }
+    .map-button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 2px;
+      padding: 13px 10px;
+      background: rgba(198,166,110,.07);
+      color: var(--gold-light);
+      line-height: 1.5;
+    }
+    .map-address {
+      max-width: 245px;
+      font-size: 11px !important;
+    }
+    .dress-card h3 { font-size: 22px; }
+    .quote {
+      position: relative;
+      margin: 28px 0 27px;
+      padding: 25px 18px;
+      background: var(--ivory);
+      color: #25221d;
+      text-align: center;
+      font: italic clamp(21px, 3.8vw, 32px)/1.35 var(--serif);
+    }
+    .quote::before, .quote::after {
+      color: #9b7c48;
+      font-size: 17px;
+    }
+    .quote::before { content: "✦  "; }
+    .quote::after { content: "  ✦"; }
+    .rsvp-section {
+      padding: 8px 0 34px;
+      text-align: center;
+    }
+    .rsvp-section h2 {
+      margin: 0 0 9px;
+      font: 500 31px var(--serif);
+    }
+    .rsvp-section p {
+      margin: 0 0 19px;
+      color: var(--ivory-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .rsvp {
+      min-height: 49px;
+      padding: 14px 25px;
+      background: var(--gold);
+      color: #171512;
+    }
+    .footer {
+      padding-top: 17px;
+      border-top: 3px double var(--line);
+      color: var(--ivory-muted);
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.9;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+
+    @media (max-width: 700px) {
+      .paper {
+        width: 100%;
+        margin: 0;
+        padding: 25px 18px 30px;
+        border-left: 0;
+        border-right: 0;
+      }
+      .mast-meta {
+        justify-content: center;
+        text-align: center;
+        font-size: 8px;
+        line-height: 1.7;
+      }
+      .masthead { font-size: clamp(30px, 8vw, 48px); }
+      .heavyline { margin: 13px 0 25px; }
+      .headline { font-size: clamp(39px, 10vw, 58px); }
+      .lead { margin-bottom: 31px; }
+      .event-grid { grid-template-columns: 1fr; gap: 11px; }
+      .event-card { min-height: 160px; padding: 20px 16px; }
+      .date-card { min-height: 190px; }
+      .map-card { min-height: 195px; }
+      .dress-card { min-height: 155px; }
+      .quote { margin: 21px 0; padding: 22px 12px; }
+      .rsvp-section { padding-bottom: 28px; }
+      .rsvp-section h2 { font-size: 28px; }
+      .rsvp { width: 100%; max-width: 340px; }
+    }
+    @media (max-width: 380px) {
+      .intro { padding-inline: 19px; }
+      .intro-card { padding-inline: 18px; }
+      .eyebrow { font-size: 9px; }
+      .dateintro { font-size: 9px; letter-spacing: 1.5px; }
+      .paper { padding-inline: 15px; }
+      .mast-meta { letter-spacing: 1.1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="intro" id="intro" aria-label="Portada de la invitación">
+    <div class="intro-card">
+      <div class="eyebrow">Una celebración especial</div>
+      <h1 class="intro-name">NICO</h1>
+      <div class="intro-age" aria-label="18 años">18</div>
+      <div class="edition">EDICIÓN DE CUMPLEAÑOS</div>
+      <div class="dateintro"><strong>19 · DICIEMBRE · 2026</strong></div>
+      <div class="invited">Estás invitado</div>
+      <div class="tagline">UNA TARDE PARA CELEBRAR Y RECORDAR</div>
+      <button class="open" type="button" onclick="openInvite()">ABRIR INVITACIÓN <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <main class="paper hidden" id="paper">
+    <header>
+      <div class="mast-meta">
+        <span><strong>Edición especial · 18 años</strong></span>
+        <span><strong>Sábado, 19 de diciembre de 2026</strong></span>
+      </div>
+      <div class="special">Una fecha, un nuevo capítulo</div>
+      <div class="masthead">THE BIRTHDAY TIMES</div>
+      <hr class="heavyline">
+      <h1 class="headline">Nico cumple 18</h1>
+      <div class="script">¡Y quiero festejarlo con vos!</div>
+      <p class="lead">Los momentos más lindos se disfrutan en buena compañía. Me encantaría compartir esta fecha tan especial con vos. Te espero para disfrutar de una tarde llena de buenos momentos, alegría y celebración.</p>
+    </header>
+
+    <section class="reveal" aria-label="Detalles del evento">
+      <div class="section-rule">Los detalles de la celebración</div>
+      <div class="event-grid">
+        <article class="event-card date-card">
+          <div class="event-icon" aria-hidden="true">✦</div>
+          <div class="detail-label">Fecha y horario</div>
+          <div class="month">DICIEMBRE</div>
+          <div class="day">19</div>
+          <p class="event-time"><strong>12:00 A 19:00 HS</strong></p>
+        </article>
+
+        <article class="event-card map-card">
+          <div class="event-icon" aria-hidden="true">⌖</div>
+          <div class="detail-label">Dónde nos encontramos</div>
+          <h3>La ubicación</h3>
+          <p class="map-address">Urbanización Los Robles<br>Ruta 51 km 9,5 · Salta</p>
+          <a class="map-button" href="https://maps.app.goo.gl/GTT2U19y1cFgkV516" target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación en Google Maps">
+            VER UBICACIÓN EN MAPS <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="event-card dress-card">
+          <div class="event-icon" aria-hidden="true">◇</div>
+          <div class="detail-label">Código de vestimenta</div>
+          <h3>Tu propio estilo</h3>
+          <p>Elegí cómo venir.<br>Lo importante es que estés y disfrutes la tarde.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote reveal">Una tarde especial. Un recuerdo para siempre.</div>
+
+    <section class="rsvp-section reveal" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">¿Me acompañás?</h2>
+      <p>Confirmá tu asistencia por WhatsApp.<br>¡Tengo muchas ganas de compartir este día con vos!</p>
+      <a class="rsvp" href="https://wa.me/543875549756?text=Hola%20Nico%2C%20quiero%20confirmar%20mi%20asistencia%20a%20tus%2018" target="_blank" rel="noopener noreferrer">
+        CONFIRMAR POR WHATSAPP <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <strong>Con cariño, Nico</strong><br>
+      19 · 12 · 2026
+    </footer>
+  </main>
+
+  <script>
+    function openInvite() {
+      document.getElementById("intro").classList.add("hidden");
+      const paper = document.getElementById("paper");
+      paper.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      observeReveals();
+    }
+
+    function observeReveals() {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(item => item.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => observer.observe(item));
+    }
+  </script>
+</body>
+</html>
